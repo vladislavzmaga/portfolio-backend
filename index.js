@@ -1,21 +1,22 @@
 
-const getUsers = require("./controllers/index")
-
 const express = require("express");
 const { pool } = require("./db");
+const usersRoutes = require("./routes/users");
+const authRoutes = require("./routes/auth");
+
 
 const app = express();
-app.use(express.json() );
+app.use(express.json());
 
 app.get("/", (req, res) => {
-  console.log("nvjitnbuirtnb");
-
   res.json({ message: "Сервер працює" });
 });
 
-const PORT = process.env.PORT || 4848;
+app.use("/users", usersRoutes);
 
-app.get("/users", getUsers => {});
+app.use("/auth", authRoutes);
+
+const PORT = process.env.PORT || 4848;
 
 async function start() {
   try {
@@ -32,3 +33,4 @@ async function start() {
 }
 
 start();
+

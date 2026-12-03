@@ -1,8 +1,6 @@
 const { pool } = require("../db");
 
 async function getUsers(req, res) {
-  console.log("nvcjnvujenvkujwenbvi");
-  
   try {
     const result = await pool.query(
       "SELECT id, email, username, created_at FROM users",
@@ -14,4 +12,6 @@ async function getUsers(req, res) {
   }
 }
 
-module.exports = { getUsers };
+module.exports =  getUsers;
+
+
