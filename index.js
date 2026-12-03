@@ -1,9 +1,8 @@
-
+require("dotenv").config();
 const express = require("express");
 const { pool } = require("./db");
 const usersRoutes = require("./routes/users");
 const authRoutes = require("./routes/auth");
-
 
 const app = express();
 app.use(express.json());
@@ -33,4 +32,3 @@ async function start() {
 }
 
 start();
-
