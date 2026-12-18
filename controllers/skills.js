@@ -1,10 +1,13 @@
 const { pool } = require("../db");
+const upperFirstLetter = require("../helpers/upperFirstLetter");
 
 async function saveSkills(req, res) {
-  const { hard, soft } = req.body;
-    const client = await pool.connect();
+  const hard = req.body.hard.map(upperFirstLetter);
+  const soft = req.body.soft.map(upperFirstLetter);
+  let client;
 
   try {
+    client = await pool.connect();
     await client.query("BEGIN");
 
     await client.query("DELETE FROM skills WHERE user_id = $1", [req.userId]);
@@ -26,33 +29,39 @@ async function saveSkills(req, res) {
     await client.query("COMMIT");
     res.json({ hard, soft });
   } catch (err) {
-    await client.query("ROLLBACK");
     console.error(err);
+
+    if (!client) {
+      return res.status(500).json({ error: "Не вдалось підключитись до бази" });
+    }
+
+    await client.query("ROLLBACK");
     res.status(500).json({ error: "Помилка сервера" });
   } finally {
+    if (!client) return;
     client.release();
   }
 }
 
-async function getMySkills(req, res) {
-  try {
-    const data = await pool.query(
-      "SELECT name, category FROM skills WHERE user_id = $1 ORDER BY id",
-      [req.userId],
-    );
+// async function getMySkills(req, res) {
+//   try {
+//     const data = await pool.query(
+//       "SELECT name, category FROM skills WHERE user_id = $1 ORDER BY id",
+//       [req.userId],
+//     );
 
-    const hard = data.rows
-      .filter((s) => s.category === "hard")
-      .map((s) => s.name);
-    const soft = data.rows
-      .filter((s) => s.category === "soft")
-      .map((s) => s.name);
+//     const hard = data.rows
+//       .filter((s) => s.category === "hard")
+//       .map((s) => s.name);
+//     const soft = data.rows
+//       .filter((s) => s.category === "soft")
+//       .map((s) => s.name);
 
-    res.json({ hard, soft });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ error: "Помилка сервера" });
-  }
-}
+//     res.json({ hard, soft });
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ error: "Помилка сервера" });
+//   }
+// }
 
-module.exports = { saveSkills, getMySkills };
+module.exports = saveSkills;

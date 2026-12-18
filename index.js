@@ -1,9 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const { pool } = require("./db");
-const usersRoutes = require("./routes/users");
 const authRoutes = require("./routes/auth");
-const skillsRoutes = require("./routes/skills");
+const userRoutes = require("./routes/user");
 
 const app = express();
 app.use(express.json());
@@ -12,11 +11,8 @@ app.get("/", (req, res) => {
   res.json({ message: "Сервер працює" });
 });
 
-app.use("/users", usersRoutes);
-
 app.use("/auth", authRoutes);
-
-app.use("/skills", skillsRoutes);
+app.use("/user", userRoutes);
 
 const PORT = process.env.PORT || 4848;
 

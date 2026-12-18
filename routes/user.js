@@ -1,12 +1,15 @@
 const express = require("express");
-const { saveSkills, getMySkills } = require("../controllers/skills");
 const requireAuth = require("../middleware/requireAuth");
 const validate = require("../middleware/validate");
 const skillsSchema = require("../validators/skills");
+const getMe = require("../controllers/users");
+const saveSkills = require("../controllers/skills");
 
 const router = express.Router();
 
-router.get("/me", requireAuth, getMySkills);
-router.put("/", requireAuth, validate(skillsSchema), saveSkills);
+router.use(requireAuth);
+
+router.get("/", getMe);
+router.put("/skills", validate(skillsSchema), saveSkills);
 
 module.exports = router;

@@ -20,7 +20,7 @@ async function register(req, res) {
     res.status(201).json({ token, user });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ error: err.detail });
+    res.status(500).json({ error: err.detail, });
   }
 }
 
